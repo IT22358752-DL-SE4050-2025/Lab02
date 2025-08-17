@@ -1,0 +1,108 @@
+----------
+About - R = run
+----------
+R1 to R4 goes through each configuration below
+R5 to R8 repeats the same configurations at 20 epochs
+For each run , the model was reset , and then re-run after changing the configurations
+
+----------
+Results
+----------
+
+Epoch count = 10
+
+R1
+313/313 ━━━━━━━━━━━━━━━━━━━━ 0s 808us/step - accuracy: 0.9740 - loss: 0.0993
+Loss of the Test dataset is: 0.0992770716547966
+Accuracy of the test dataset is: 0.9739999771118164
+R2
+313/313 ━━━━━━━━━━━━━━━━━━━━ 0s 1ms/step - accuracy: 0.9810 - loss: 0.0818
+Loss of the Test dataset is: 0.08183477818965912
+Accuracy of the test dataset is: 0.9810000061988831
+R3
+313/313 ━━━━━━━━━━━━━━━━━━━━ 0s 1ms/step - accuracy: 0.9731 - loss: 0.1409  
+Loss of the Test dataset is: 0.14086246490478516
+Accuracy of the test dataset is: 0.9731000065803528
+R4
+313/313 ━━━━━━━━━━━━━━━━━━━━ 0s 1ms/step - accuracy: 0.9777 - loss: 0.1090  
+Loss of the Test dataset is: 0.10901939868927002
+Accuracy of the test dataset is: 0.9776999950408936
+
+---------------------
+
+Epoch count = 20
+
+R5
+313/313 ━━━━━━━━━━━━━━━━━━━━ 0s 803us/step - accuracy: 0.9756 - loss: 0.1284
+Loss of the Test dataset is: 0.1284303367137909
+Accuracy of the test dataset is: 0.975600004196167
+R6
+313/313 ━━━━━━━━━━━━━━━━━━━━ 0s 921us/step - accuracy: 0.9790 - loss: 0.1057
+Loss of the Test dataset is: 0.10573434084653854
+Accuracy of the test dataset is: 0.9789999723434448
+R7
+313/313 ━━━━━━━━━━━━━━━━━━━━ 0s 1ms/step - accuracy: 0.9844 - loss: 0.1006
+Loss of the Test dataset is: 0.10058048367500305
+Accuracy of the test dataset is: 0.9843999743461609
+R8
+313/313 ━━━━━━━━━━━━━━━━━━━━ 0s 1ms/step - accuracy: 0.9838 - loss: 0.0782
+Loss of the Test dataset is: 0.07817874103784561
+Accuracy of the test dataset is: 0.9837999939918518
+
+-----------------
+original config but with regularization terms
+-----------------
+
+R9
+Epoch count = 20
+
+313/313 ━━━━━━━━━━━━━━━━━━━━ 0s 789us/step - accuracy: 0.9486 - loss: 0.3915
+Loss of the Test dataset is: 0.39150384068489075
+Accuracy of the test dataset is: 0.9485999941825867
+
+R10
+Epoch count = 10
+
+313/313 ━━━━━━━━━━━━━━━━━━━━ 0s 875us/step - accuracy: 0.9431 - loss: 0.4529
+Loss of the Test dataset is: 0.4528983533382416
+Accuracy of the test dataset is: 0.9430999755859375
+
+
+
+-------------------------------------------
+Model Architecture Hyperparameters
+--------------------------------------------
+
+model=Sequential()
+model.add(Flatten(input_shape=(28,28)))
+
+# original
+# model.add(Dense(64,activation='relu'))
+# model.add(Dense(64,input_dim=64,activation='relu'))
+# model.add(Dense(32,input_dim=64,activation='relu'))
+# model.add(Dense(10,input_dim=32,activation='softmax'))
+
+# more layers 
+# model.add(Dense(256, activation='relu'))
+# model.add(Dense(128, activation='relu'))
+# model.add(Dense(64, activation='relu'))
+# model.add(Dense(32, activation='relu'))
+# model.add(Dense(16, activation='relu'))
+# model.add(Dense(10, activation='softmax'))
+
+#  wider layers 
+# model.add(Dense(512, activation='relu'))
+# model.add(Dense(256, activation='relu'))
+# model.add(Dense(128, activation='relu'))
+# model.add(Dense(64, activation='relu'))
+# model.add(Dense(10, activation='softmax'))
+
+# wider + more layers
+model.add(Dense(512, activation='relu'))
+model.add(Dense(256, activation='relu'))
+model.add(Dense(128, activation='relu'))
+model.add(Dense(64, activation='relu'))
+model.add(Dense(32, activation='relu'))
+model.add(Dense(10, activation='softmax'))
+
+model.compile(loss='categorical_crossentropy',optimizer='adam',metrics=['accuracy'])
